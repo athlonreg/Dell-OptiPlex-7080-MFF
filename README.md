@@ -1,5 +1,16 @@
 # OpenCore on Dell OptiPlex 7080 MFF
 
+## OpenCore 1.0.8 升级记录
+
+- 本次分支：`update/opencore-1.0.8-tahoe-26.7.3`，目标系统为 macOS Tahoe 26.7.3；尚未在本机验证。
+- 引导升级至 OpenCore 1.0.8 RELEASE，更新 BOOTx64、OpenCore、OpenRuntime、OpenCanopy、ResetNvramEntry、ToggleSipEntry、AudioDxe、OpenShell、ResetSystem 和 CleanNvram。
+- 更新 Lilu 1.7.2、VirtualSMC/SMCProcessor/SMCSuperIO/SMCDellSensors 1.3.8、WhateverGreen 1.7.1、AppleALC 1.9.8。IntelMausi 保持 1.0.8。
+- 按 OpenCore 1.0.8 补齐配置字段和 `HideVerbose`，修正 HFSPlus 文件名大小写；原 ACPI、设备属性、启动参数和 SMBIOS 身份字段未重新生成。
+- 原 EFI 备份：`Backup/EFI-master-6feec88fb80c.zip`，SHA-256 `f7ce3f09778c21fed3a8748687fe2d16541f9a4b5b13da3b4c3f10554de8c751`。
+- 配置 SHA-256：`fffdfacae608ba849dd194d2c378385e2483cea5cc26443ef96d21b952cb26f2`。
+- OpenCore 1.0.8 `ocvalidate` 结果为 `No issues found.`；启用路径和 Kext 文件检查通过。
+- Tahoe 仍受 AppleHDA 移除影响；BCM94360CS2、蓝牙、隔空、随行、音频和睡眠唤醒均需实机复测。
+
 > 1、OpenCore版本： 1.0.2 常规升级，支持MacOS Sequoia正式系统【重要！！！：本次添加了一个博通的蓝牙驱动，使得电脑连接蓝牙设备更稳定，尤其使使用苹果的原装键盘和触控板，指针发飘乱窜的问题。】
 >
 > 2、MacOS： Sequoia (15.0.1) on Dell Option 7080 MFF【从ventura 直接升级到macOS 15 正式版，目前各功能正常】
